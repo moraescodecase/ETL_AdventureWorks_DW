@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30309.148
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "ETL_AdventureWorks_DW", "ETL_AdventureWorks_DW.dtproj", "{E108B17A-5566-4655-9401-1EC9E84DC8E0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E108B17A-5566-4655-9401-1EC9E84DC8E0}.Development|Default.ActiveCfg = Development
+		{E108B17A-5566-4655-9401-1EC9E84DC8E0}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B4EC4181-9CF3-4E90-BF1A-BFCC72644535}
+	EndGlobalSection
+EndGlobal

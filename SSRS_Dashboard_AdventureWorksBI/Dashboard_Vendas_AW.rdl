@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DS_DW_AdventureWorksBI">
+      <DataSourceReference>DS_DW_AdventureWorksBI</DataSourceReference>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>e8b2c410-12a4-4f9b-9c33-77a1d2e84b10</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dsParamAnos">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <CommandText>SELECT DISTINCT Ano FROM dim.DimData WHERE Ano &gt;= 2011 ORDER BY Ano;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Ano">
+          <DataField>Ano</DataField>
+          <rd:TypeName>System.Int16</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsParamCanais">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <CommandText>SELECT NomeCanal FROM dim.DimCanalVenda WHERE CanalVendaKey &gt; 0 ORDER BY CanalVendaKey;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="NomeCanal">
+          <DataField>NomeCanal</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsKPIs">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@Ano">
+            <Value>=Parameters!Ano.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@Canal">
+            <Value>=Parameters!Canal.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    CAST(SUM(f.ValorLiquido) AS DECIMAL(18,2)) AS ValorLiquido,
+    CAST(SUM(f.CustoTotal) AS DECIMAL(18,2)) AS CustoTotal,
+    CAST(SUM(f.ValorLiquido) - SUM(f.CustoTotal) AS DECIMAL(18,2)) AS Margem,
+    CAST(CASE WHEN SUM(f.ValorLiquido) = 0 THEN 0 ELSE (SUM(f.ValorLiquido) - SUM(f.CustoTotal)) / SUM(f.ValorLiquido) END AS DECIMAL(10,6)) AS MargemPct,
+    COUNT(DISTINCT f.NumeroPedido) AS Pedidos,
+    SUM(CAST(f.Quantidade AS BIGINT)) AS Quantidade
+FROM fact.FatoVendas f
+JOIN dim.DimData d ON d.DataKey = f.DataKey
+JOIN dim.DimCanalVenda c ON c.CanalVendaKey = f.CanalVendaKey
+WHERE d.Ano IN (@Ano) AND c.NomeCanal IN (@Canal);</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="ValorLiquido"><DataField>ValorLiquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="CustoTotal"><DataField>CustoTotal</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Margem"><DataField>Margem</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="MargemPct"><DataField>MargemPct</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Pedidos"><DataField>Pedidos</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="Quantidade"><DataField>Quantidade</DataField><rd:TypeName>System.Int64</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsVendasTrimestre">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@Ano"><Value>=Parameters!Ano.Value</Value></QueryParameter>
+          <QueryParameter Name="@Canal"><Value>=Parameters!Canal.Value</Value></QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    d.Ano,
+    d.Trimestre,
+    CONCAT(CAST(d.Ano AS VARCHAR(4)), '-T', CAST(d.Trimestre AS VARCHAR(1))) AS Periodo,
+    CAST(SUM(f.ValorLiquido) / 1000000.0 AS DECIMAL(18,2)) AS ValorLiquidoM,
+    CAST((SUM(f.ValorLiquido) - SUM(f.CustoTotal)) / 1000000.0 AS DECIMAL(18,2)) AS MargemM
+FROM fact.FatoVendas f
+JOIN dim.DimData d ON d.DataKey = f.DataKey
+JOIN dim.DimCanalVenda c ON c.CanalVendaKey = f.CanalVendaKey
+WHERE d.Ano IN (@Ano) AND c.NomeCanal IN (@Canal)
+GROUP BY d.Ano, d.Trimestre
+ORDER BY d.Ano, d.Trimestre;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Ano"><DataField>Ano</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="Trimestre"><DataField>Trimestre</DataField><rd:TypeName>System.Byte</rd:TypeName></Field>
+        <Field Name="Periodo"><DataField>Periodo</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ValorLiquidoM"><DataField>ValorLiquidoM</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="MargemM"><DataField>MargemM</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsVendasCategoria">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@Ano"><Value>=Parameters!Ano.Value</Value></QueryParameter>
+          <QueryParameter Name="@Canal"><Value>=Parameters!Canal.Value</Value></QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    p.Categoria,
+    CAST(SUM(f.ValorLiquido) / 1000000.0 AS DECIMAL(18,2)) AS ValorLiquidoM,
+    CAST(SUM(f.ValorLiquido) AS DECIMAL(18,2)) AS ValorLiquido
+FROM fact.FatoVendas f
+JOIN dim.DimData d ON d.DataKey = f.DataKey
+JOIN dim.DimCanalVenda c ON c.CanalVendaKey = f.CanalVendaKey
+JOIN dim.DimProduto p ON p.ProdutoKey = f.ProdutoKey
+WHERE d.Ano IN (@Ano) AND c.NomeCanal IN (@Canal)
+GROUP BY p.Categoria
+ORDER BY SUM(f.ValorLiquido) ASC;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Categoria"><DataField>Categoria</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ValorLiquidoM"><DataField>ValorLiquidoM</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="ValorLiquido"><DataField>ValorLiquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsVendasRegiaoCanal">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@Ano"><Value>=Parameters!Ano.Value</Value></QueryParameter>
+          <QueryParameter Name="@Canal"><Value>=Parameters!Canal.Value</Value></QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    t.GrupoRegiao,
+    c.NomeCanal,
+    CAST(SUM(f.ValorLiquido) / 1000000.0 AS DECIMAL(18,2)) AS ValorLiquidoM
+FROM fact.FatoVendas f
+JOIN dim.DimData d ON d.DataKey = f.DataKey
+JOIN dim.DimCanalVenda c ON c.CanalVendaKey = f.CanalVendaKey
+JOIN dim.DimTerritorio t ON t.TerritorioKey = f.TerritorioKey
+WHERE d.Ano IN (@Ano) AND c.NomeCanal IN (@Canal)
+GROUP BY t.GrupoRegiao, c.NomeCanal
+ORDER BY t.GrupoRegiao, c.NomeCanal;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="GrupoRegiao"><DataField>GrupoRegiao</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="NomeCanal"><DataField>NomeCanal</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="ValorLiquidoM"><DataField>ValorLiquidoM</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsResumoAnualCanal">
+      <Query>
+        <DataSourceName>DS_DW_AdventureWorksBI</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="@Ano"><Value>=Parameters!Ano.Value</Value></QueryParameter>
+          <QueryParameter Name="@Canal"><Value>=Parameters!Canal.Value</Value></QueryParameter>
+        </QueryParameters>
+        <CommandText>SELECT
+    d.Ano,
+    c.NomeCanal,
+    COUNT(DISTINCT f.NumeroPedido) AS Pedidos,
+    CAST(SUM(f.ValorLiquido) AS DECIMAL(18,2)) AS ValorLiquido,
+    CAST(SUM(f.CustoTotal) AS DECIMAL(18,2)) AS CustoTotal,
+    CAST(SUM(f.ValorLiquido) - SUM(f.CustoTotal) AS DECIMAL(18,2)) AS Margem
+FROM fact.FatoVendas f
+JOIN dim.DimData d ON d.DataKey = f.DataKey
+JOIN dim.DimCanalVenda c ON c.CanalVendaKey = f.CanalVendaKey
+WHERE d.Ano IN (@Ano) AND c.NomeCanal IN (@Canal)
+GROUP BY d.Ano, c.NomeCanal
+ORDER BY d.Ano, c.NomeCanal;</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Ano"><DataField>Ano</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="NomeCanal"><DataField>NomeCanal</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Pedidos"><DataField>Pedidos</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="ValorLiquido"><DataField>ValorLiquido</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="CustoTotal"><DataField>CustoTotal</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="Margem"><DataField>Margem</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <!-- Header Banner -->
+          <Rectangle Name="RectHeader">
+            <ReportItems>
+              <Textbox Name="TxtTitle">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>ADVENTURE WORKS CYCLES — DASHBOARD EXECUTIVO DE VENDAS</Value>
+                        <Style>
+                          <FontSize>15pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
+                          <Color>White</Color>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.06in</Top>
+                <Left>0.18in</Left>
+                <Height>0.28in</Height>
+                <Width>10.6in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="TxtSubtitle">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Análise Estratégica e Financeira (2011–2014) | Data Warehouse: DW_AdventureWorksBI (SSIS + SSAS + SSRS)</Value>
+                        <Style>
+                          <FontSize>9pt</FontSize>
+                          <Color>#CBD5E1</Color>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>0.35in</Top>
+                <Left>0.18in</Left>
+                <Height>0.22in</Height>
+                <Width>10.6in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0in</Top>
+            <Left>0in</Left>
+            <Height>0.62in</Height>
+            <Width>11in</Width>
+            <Style>
+              <BackgroundColor>#1B365D</BackgroundColor>
+              <Border><Style>None</Style></Border>
+            </Style>
+          </Rectangle>
+
+          <!-- KPI Card 1: Valor Liquido -->
+          <Rectangle Name="CardReceita">
+            <ReportItems>
+              <Textbox Name="LblReceita">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>RECEITA LÍQUIDA</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#64748B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.10in</Top><Left>0.05in</Left><Height>0.22in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="ValReceita">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!ValorLiquido.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#1B365D</Color><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0.74in</Top><Left>0in</Left><Height>0.80in</Height><Width>2.08in</Width>
+            <Style>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <TopBorder><Color>#1B365D</Color><Style>Solid</Style><Width>3pt</Width></TopBorder>
+            </Style>
+          </Rectangle>
+
+          <!-- KPI Card 2: Custo Total -->
+          <Rectangle Name="CardCusto">
+            <ReportItems>
+              <Textbox Name="LblCusto">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>CUSTO TOTAL</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#64748B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.10in</Top><Left>0.05in</Left><Height>0.22in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="ValCusto">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!CustoTotal.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#334155</Color><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0.74in</Top><Left>2.23in</Left><Height>0.80in</Height><Width>2.08in</Width>
+            <Style>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <TopBorder><Color>#64748B</Color><Style>Solid</Style><Width>3pt</Width></TopBorder>
+            </Style>
+          </Rectangle>
+
+          <!-- KPI Card 3: Margem Bruta -->
+          <Rectangle Name="CardMargem">
+            <ReportItems>
+              <Textbox Name="LblMargem">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>MARGEM BRUTA</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#64748B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.10in</Top><Left>0.05in</Left><Height>0.22in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="ValMargem">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#0D9488</Color><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0.74in</Top><Left>4.46in</Left><Height>0.80in</Height><Width>2.08in</Width>
+            <Style>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <TopBorder><Color>#0D9488</Color><Style>Solid</Style><Width>3pt</Width></TopBorder>
+            </Style>
+          </Rectangle>
+
+          <!-- KPI Card 4: Margem % -->
+          <Rectangle Name="CardMargemPct">
+            <ReportItems>
+              <Textbox Name="LblMargemPct">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>MARGEM %</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#64748B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.10in</Top><Left>0.05in</Left><Height>0.22in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="ValMargemPct">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!MargemPct.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#2B6CB0</Color><Format>0.00%</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0.74in</Top><Left>6.69in</Left><Height>0.80in</Height><Width>2.08in</Width>
+            <Style>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <TopBorder><Color>#2B6CB0</Color><Style>Solid</Style><Width>3pt</Width></TopBorder>
+            </Style>
+          </Rectangle>
+
+          <!-- KPI Card 5: Pedidos -->
+          <Rectangle Name="CardPedidos">
+            <ReportItems>
+              <Textbox Name="LblPedidos">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>PEDIDOS DISTINTOS</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#64748B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.10in</Top><Left>0.05in</Left><Height>0.22in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Textbox Name="ValPedidos">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Pedidos.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#D97706</Color><Format>#,##0</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0.74in</Top><Left>8.92in</Left><Height>0.80in</Height><Width>2.08in</Width>
+            <Style>
+              <BackgroundColor>#F8FAFC</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+              <TopBorder><Color>#D97706</Color><Style>Solid</Style><Width>3pt</Width></TopBorder>
+            </Style>
+          </Rectangle>
+
+          <!-- Chart 1: Evolucao Trimestral -->
+          <Chart Name="ChartTrimestral">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="ChartTrimestral_CategoryGroup">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Periodo.Value</GroupExpression>
+                    </GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression><Value>=Fields!Ano.Value</Value></SortExpression>
+                    <SortExpression><Value>=Fields!Trimestre.Value</Value></SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!Periodo.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember><Label>Receita Líquida (M)</Label></ChartMember>
+                <ChartMember><Label>Margem Bruta (M)</Label></ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="ValorLiquidoM">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Sum(Fields!ValorLiquidoM.Value)</Y></ChartDataPointValues>
+                      <ChartDataLabel><Style /><UseValueAsLabel>false</UseValueAsLabel><Visible>false</Visible></ChartDataLabel>
+                      <Style><Color>#1B365D</Color></Style>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Style><Color>#1B365D</Color></Style>
+                  <ChartEmptyPoints><Style /></ChartEmptyPoints>
+                  <ChartItemInLegend><LegendText>Receita Líquida (M)</LegendText></ChartItemInLegend>
+                </ChartSeries>
+                <ChartSeries Name="MargemM">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Sum(Fields!MargemM.Value)</Y></ChartDataPointValues>
+                      <ChartDataLabel><Style /><UseValueAsLabel>false</UseValueAsLabel><Visible>false</Visible></ChartDataLabel>
+                      <Style><Color>#0D9488</Color></Style>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Style><Color>#0D9488</Color></Style>
+                  <ChartEmptyPoints><Style /></ChartEmptyPoints>
+                  <ChartItemInLegend><LegendText>Margem Bruta (M)</LegendText></ChartItemInLegend>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>7.5pt</FontSize><Color>#475569</Color></Style>
+                    <ChartAxisTitle><Caption /><Style><FontSize>8pt</FontSize></Style></ChartAxisTitle>
+                    <Interval>1</Interval>
+                    <ChartMajorGridLines><Enabled>False</Enabled></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                    <LabelsAutoFitDisabled>true</LabelsAutoFitDisabled>
+                    <LabelInterval>1</LabelInterval>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>8pt</FontSize><Format>#,##0.0" M"</Format><Color>#475569</Color></Style>
+                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style><BackgroundColor>White</BackgroundColor></Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default">
+                <Style><FontSize>8pt</FontSize></Style>
+                <Position>TopCenter</Position>
+                <DockOutsideChartArea>false</DockOutsideChartArea>
+              </ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Evolução Trimestral: Receita Líquida e Margem Bruta (2011–2014)</Caption>
+                <Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Custom</Palette>
+            <DataSetName>dsVendasTrimestre</DataSetName>
+            <Top>1.66in</Top><Left>0in</Left><Height>2.65in</Height><Width>6.05in</Width>
+            <Style>
+              <BackgroundColor>White</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+            </Style>
+          </Chart>
+
+          <!-- Chart 2: Receita por Categoria -->
+          <Chart Name="ChartCategoria">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="ChartCategoria_CategoryGroup">
+                    <GroupExpressions><GroupExpression>=Fields!Categoria.Value</GroupExpression></GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression><Value>=Sum(Fields!ValorLiquidoM.Value)</Value></SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!Categoria.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember><Label>Receita Líquida (M)</Label></ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="ValorLiquidoM">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Sum(Fields!ValorLiquidoM.Value)</Y></ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style><FontSize>8pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00" M"</Format><Color>#1E293B</Color></Style>
+                        <UseValueAsLabel>true</UseValueAsLabel>
+                        <Visible>true</Visible>
+                      </ChartDataLabel>
+                      <Style><Color>#2B6CB0</Color></Style>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Bar</Type>
+                  <Style><Color>#2B6CB0</Color></Style>
+                  <ChartEmptyPoints><Style /></ChartEmptyPoints>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#334155</Color></Style>
+                    <ChartAxisTitle><Caption /><Style><FontSize>8pt</FontSize></Style></ChartAxisTitle>
+                    <Interval>1</Interval>
+                    <ChartMajorGridLines><Enabled>False</Enabled></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>8pt</FontSize><Format>#,##0" M"</Format><Color>#475569</Color></Style>
+                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style><BackgroundColor>White</BackgroundColor></Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Receita Líquida por Categoria de Produto</Caption>
+                <Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Custom</Palette>
+            <DataSetName>dsVendasCategoria</DataSetName>
+            <Top>1.66in</Top><Left>6.20in</Left><Height>2.65in</Height><Width>4.80in</Width>
+            <Style>
+              <BackgroundColor>White</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+            </Style>
+          </Chart>
+
+          <!-- Chart 3: Vendas por Regiao e Canal -->
+          <Chart Name="ChartRegiaoCanal">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="ChartRegiao_CategoryGroup">
+                    <GroupExpressions><GroupExpression>=Fields!GrupoRegiao.Value</GroupExpression></GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression><Value>=Fields!GrupoRegiao.Value</Value></SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!GrupoRegiao.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="ChartRegiao_SeriesGroup">
+                    <GroupExpressions><GroupExpression>=Fields!NomeCanal.Value</GroupExpression></GroupExpressions>
+                  </Group>
+                  <SortExpressions>
+                    <SortExpression><Value>=Fields!NomeCanal.Value</Value></SortExpression>
+                  </SortExpressions>
+                  <Label>=Fields!NomeCanal.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="ValorLiquidoM">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Sum(Fields!ValorLiquidoM.Value)</Y></ChartDataPointValues>
+                      <ChartDataLabel>
+                        <Style><FontSize>7.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.0" M"</Format></Style>
+                        <UseValueAsLabel>true</UseValueAsLabel>
+                        <Visible>true</Visible>
+                      </ChartDataLabel>
+                      <Style />
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Style />
+                  <ChartEmptyPoints><Style /></ChartEmptyPoints>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#334155</Color></Style>
+                    <ChartAxisTitle><Caption /><Style><FontSize>8pt</FontSize></Style></ChartAxisTitle>
+                    <Interval>1</Interval>
+                    <ChartMajorGridLines><Enabled>False</Enabled></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                  </ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary">
+                    <Style><FontSize>8pt</FontSize><Format>#,##0" M"</Format><Color>#475569</Color></Style>
+                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
+                    <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
+                  </ChartAxis>
+                </ChartValueAxes>
+                <Style><BackgroundColor>White</BackgroundColor></Style>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default">
+                <Style><FontSize>8pt</FontSize></Style>
+                <Position>TopCenter</Position>
+                <DockOutsideChartArea>false</DockOutsideChartArea>
+              </ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Vendas por Região e Canal</Caption>
+                <Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style>
+                <Position>TopLeft</Position>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>Custom</Palette>
+            <ChartCustomPaletteColors>
+              <ChartCustomPaletteColor>#1B365D</ChartCustomPaletteColor>
+              <ChartCustomPaletteColor>#0D9488</ChartCustomPaletteColor>
+            </ChartCustomPaletteColors>
+            <DataSetName>dsVendasRegiaoCanal</DataSetName>
+            <Top>4.44in</Top><Left>0in</Left><Height>2.95in</Height><Width>4.35in</Width>
+            <Style>
+              <BackgroundColor>White</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+            </Style>
+          </Chart>
+
+          <!-- Tablix Resumo Anual por Canal -->
+          <Rectangle Name="RectTabela">
+            <ReportItems>
+              <Textbox Name="LblTabela">
+                <CanGrow>true</CanGrow>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>Desempenho Anual por Canal de Venda (Receita, Custo e Margem)</Value><Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+                <Top>0.06in</Top><Left>0.10in</Left><Height>0.24in</Height><Width>6.30in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Textbox>
+              <Tablix Name="TablixResumo">
+                <TablixBody>
+                  <TablixColumns>
+                    <TablixColumn><Width>0.55in</Width></TablixColumn>
+                    <TablixColumn><Width>0.85in</Width></TablixColumn>
+                    <TablixColumn><Width>0.75in</Width></TablixColumn>
+                    <TablixColumn><Width>1.30in</Width></TablixColumn>
+                    <TablixColumn><Width>1.25in</Width></TablixColumn>
+                    <TablixColumn><Width>1.05in</Width></TablixColumn>
+                    <TablixColumn><Width>0.65in</Width></TablixColumn>
+                  </TablixColumns>
+                  <TablixRows>
+                    <TablixRow>
+                      <Height>0.26in</Height>
+                      <TablixCells>
+                        <TablixCell><CellContents><Textbox Name="HdrAno"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Ano</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrCanal"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Canal</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrPedidos"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Pedidos</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrLiq"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Valor Líquido</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrCusto"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Custo Total</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrMargem"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Margem</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="HdrMargPct"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Marg. %</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#1B365D</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                      </TablixCells>
+                    </TablixRow>
+                    <TablixRow>
+                      <Height>0.24in</Height>
+                      <TablixCells>
+                        <TablixCell><CellContents><Textbox Name="ValAno"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Ano.Value</Value><Style><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValCanal"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!NomeCanal.Value</Value><Style><FontSize>8.5pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValPedRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Pedidos.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValLiqRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ValorLiquido.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValCustoRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CustoTotal.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValMargRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Margem.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format><Color>#0F766E</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValMargPctRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Fields!ValorLiquido.Value = 0, 0, Fields!Margem.Value / Fields!ValorLiquido.Value)</Value><Style><FontSize>8.5pt</FontSize><Format>0.00%</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                      </TablixCells>
+                    </TablixRow>
+                    <TablixRow>
+                      <Height>0.26in</Height>
+                      <TablixCells>
+                        <TablixCell><CellContents><Textbox Name="TotLbl"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotAll"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Geral</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotPed"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Pedidos.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotLiq"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!ValorLiquido.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#1B365D</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotCusto"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!CustoTotal.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotMarg"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#0D9488</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotMargPct"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ValorLiquido.Value) = 0, 0, Sum(Fields!Margem.Value) / Sum(Fields!ValorLiquido.Value))</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>0.00%</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                      </TablixCells>
+                    </TablixRow>
+                  </TablixRows>
+                </TablixBody>
+                <TablixColumnHierarchy>
+                  <TablixMembers>
+                    <TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember />
+                  </TablixMembers>
+                </TablixColumnHierarchy>
+                <TablixRowHierarchy>
+                  <TablixMembers>
+                    <TablixMember><KeepWithGroup>After</KeepWithGroup></TablixMember>
+                    <TablixMember><Group Name="Details" /></TablixMember>
+                    <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
+                  </TablixMembers>
+                </TablixRowHierarchy>
+                <DataSetName>dsResumoAnualCanal</DataSetName>
+                <Top>0.36in</Top><Left>0.05in</Left><Height>2.44in</Height><Width>6.40in</Width>
+                <Style><Border><Style>None</Style></Border></Style>
+              </Tablix>
+            </ReportItems>
+            <Top>4.44in</Top><Left>4.50in</Left><Height>2.95in</Height><Width>6.50in</Width>
+            <Style>
+              <BackgroundColor>White</BackgroundColor>
+              <Border><Color>#CBD5E1</Color><Style>Solid</Style><Width>1pt</Width></Border>
+            </Style>
+          </Rectangle>
+        </ReportItems>
+        <Height>7.45in</Height>
+        <Style><BackgroundColor>#F1F5F9</BackgroundColor></Style>
+      </Body>
+      <Width>11in</Width>
+      <Page>
+        <PageHeight>8.27in</PageHeight>
+        <PageWidth>11.69in</PageWidth>
+        <LeftMargin>0.25in</LeftMargin>
+        <RightMargin>0.25in</RightMargin>
+        <TopMargin>0.25in</TopMargin>
+        <BottomMargin>0.25in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Ano">
+      <DataType>Integer</DataType>
+      <DefaultValue>
+        <DataSetReference><DataSetName>dsParamAnos</DataSetName><ValueField>Ano</ValueField></DataSetReference>
+      </DefaultValue>
+      <Prompt>Ano</Prompt>
+      <ValidValues>
+        <DataSetReference><DataSetName>dsParamAnos</DataSetName><ValueField>Ano</ValueField><LabelField>Ano</LabelField></DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+    </ReportParameter>
+    <ReportParameter Name="Canal">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference><DataSetName>dsParamCanais</DataSetName><ValueField>NomeCanal</ValueField></DataSetReference>
+      </DefaultValue>
+      <Prompt>Canal de Venda</Prompt>
+      <ValidValues>
+        <DataSetReference><DataSetName>dsParamCanais</DataSetName><ValueField>NomeCanal</ValueField><LabelField>NomeCanal</LabelField></DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>2</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition><ColumnIndex>0</ColumnIndex><RowIndex>0</RowIndex><ParameterName>Ano</ParameterName></CellDefinition>
+        <CellDefinition><ColumnIndex>1</ColumnIndex><RowIndex>0</RowIndex><ParameterName>Canal</ParameterName></CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Language>pt-BR</Language>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>

@@ -1,0 +1,1204 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/19/2026 7:34:59 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="localhost"
+  DTS:CreatorName="moraescodecase"
+  DTS:DTSID="{BD065D61-AAE4-4CB6-8DF3-EA92C32D6CDE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.123"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{EC527669-D8E2-411E-B931-4BA1F04839BB}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carregar DimProduto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{628CFF04-471B-4136-A63D-2F0E39F03B27}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar DimProduto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Carregar DimProduto\Atualizar Produtos Existentes"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Atualizar Produtos Existentes"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Define a tabela cujos registros serão atualizados.
+UPDATE dim.DimProduto
+-- Inicia a atribuição dos novos valores, começando pelo código do produto.
+SET NumeroProduto = ?,
+    -- Atualiza o nome do produto com o segundo parâmetro.
+    NomeProduto = ?,
+    -- Atualiza a categoria com o terceiro parâmetro.
+    Categoria = ?,
+    -- Atualiza a subcategoria com o quarto parâmetro.
+    Subcategoria = ?,
+    -- Atualiza a cor com o quinto parâmetro.
+    Cor = ?,
+    -- Atualiza o tamanho com o sexto parâmetro.
+    Tamanho = ?,
+    -- Atualiza o custo padrão com o sétimo parâmetro.
+    CustoPadrao = ?,
+    -- Atualiza o preço de lista com o oitavo parâmetro.
+    PrecoLista = ?
+-- Restringe a atualização ao produto identificado pelo nono parâmetro.
+WHERE ProdutoId = ?;</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Connections[OleDbConnection]"
+                  connectionManagerID="{56F24A2A-0F4F-482B-9A51-51E986811633}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[NumeroProduto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="NumeroProduto"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NumeroProduto]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[NomeProduto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="NomeProduto"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NomeProduto]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[Categoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Categoria"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Categoria]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[Subcategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Subcategoria"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Subcategoria]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[Cor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Cor"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Cor]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[Tamanho]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Tamanho"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Tamanho]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[CustoPadrao]"
+                      cachedDataType="numeric"
+                      cachedName="CustoPadrao"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[CustoPadrao]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[PrecoLista]"
+                      cachedDataType="numeric"
+                      cachedName="PrecoLista"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[PrecoLista]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].Columns[ProdutoId]"
+                      cachedDataType="i4"
+                      cachedName="ProdutoId"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_3]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_4]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_5]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Param_5">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_6]"
+                      dataType="numeric"
+                      name="Param_6"
+                      precision="12"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_7]"
+                      dataType="numeric"
+                      name="Param_7"
+                      precision="12"
+                      scale="2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input].ExternalColumns[Param_8]"
+                      dataType="i4"
+                      name="Param_8">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carregar DimProduto\Inserir Novos Produtos"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Inserir Novos Produtos"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dim].[DimProduto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carregar DimProduto\Inserir Novos Produtos.Connections[OleDbConnection]"
+                  connectionManagerID="{56F24A2A-0F4F-482B-9A51-51E986811633}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[ProdutoId]"
+                      cachedDataType="i4"
+                      cachedName="ProdutoId"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoId]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[NumeroProduto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="NumeroProduto"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[NumeroProduto]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NumeroProduto]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[NomeProduto]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="NomeProduto"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[NomeProduto]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NomeProduto]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[Categoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Categoria"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Categoria]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[Subcategoria]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Subcategoria"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Subcategoria]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Subcategoria]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[Cor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Cor"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Cor]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Cor]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[Tamanho]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="Tamanho"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Tamanho]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Tamanho]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[CustoPadrao]"
+                      cachedDataType="numeric"
+                      cachedName="CustoPadrao"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[CustoPadrao]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[CustoPadrao]" />
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].Columns[PrecoLista]"
+                      cachedDataType="numeric"
+                      cachedName="PrecoLista"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[PrecoLista]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[PrecoLista]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoKey]"
+                      dataType="i4"
+                      name="ProdutoKey" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoId]"
+                      dataType="i4"
+                      name="ProdutoId" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[NumeroProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="NumeroProduto" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[NomeProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="NomeProduto" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Categoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Subcategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Subcategoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Cor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Cor" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[Tamanho]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Tamanho" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[CustoPadrao]"
+                      dataType="numeric"
+                      name="CustoPadrao"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input].ExternalColumns[PrecoLista]"
+                      dataType="numeric"
+                      name="PrecoLista"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carregar DimProduto\Inserir Novos Produtos.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Inserir Novos Produtos.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Inserir Novos Produtos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Inserir Novos Produtos.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carregar DimProduto\Origem Produtos AW2022"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Origem Produtos AW2022"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Seleciona as colunas que serão enviadas para a dimensão de produtos.
+SELECT
+    -- Mantém o identificador original e dá a ele o nome usado no DW.
+    p.ProductID AS ProdutoId,
+
+    -- Converte o código do produto para texto de até 25 caracteres.
+    CAST(p.ProductNumber AS VARCHAR(25)) AS NumeroProduto,
+
+    -- Converte o nome do produto para texto de até 100 caracteres.
+    CAST(p.Name AS VARCHAR(100)) AS NomeProduto,
+
+    -- Substitui categoria ausente e converte o resultado para VARCHAR(50).
+    CAST(COALESCE(pc.Name, 'Sem categoria') AS VARCHAR(50)) AS Categoria,
+
+    -- Substitui subcategoria ausente e ajusta o tipo para o destino.
+    CAST(COALESCE(ps.Name, 'Sem subcategoria') AS VARCHAR(50)) AS Subcategoria,
+
+    -- Substitui cor ausente e limita o resultado ao tamanho do destino.
+    CAST(COALESCE(p.Color, 'Nao informada') AS VARCHAR(15)) AS Cor,
+
+    -- Usa 15 posições para comportar também o texto Nao informado.
+    CAST(COALESCE(p.Size, 'Nao informado') AS VARCHAR(15)) AS Tamanho,
+
+    -- Converte o custo para número com 12 dígitos no total e 2 decimais.
+    CAST(p.StandardCost AS DECIMAL(12, 2)) AS CustoPadrao,
+
+    -- Converte o preço para o mesmo formato numérico do destino.
+    CAST(p.ListPrice AS DECIMAL(12, 2)) AS PrecoLista
+
+-- Usa a tabela de produtos como base e atribui a ela o nome abreviado p.
+FROM Production.Product AS p
+
+-- Acrescenta a subcategoria sem excluir produtos que não possuem uma.
+LEFT JOIN Production.ProductSubcategory AS ps
+    -- Liga a subcategoria do cadastro de produtos à tabela de subcategorias.
+    ON ps.ProductSubcategoryID = p.ProductSubcategoryID
+
+-- Acrescenta a categoria sem excluir produtos que não possuem uma.
+LEFT JOIN Production.ProductCategory AS pc
+    -- Localiza a categoria por meio da subcategoria.
+    ON pc.ProductCategoryID = ps.ProductCategoryID;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carregar DimProduto\Origem Produtos AW2022.Connections[OleDbConnection]"
+                  connectionManagerID="{3D7EE712-9D3C-4C8C-BC35-4634A235BC74}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_AW2022]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[ProdutoId]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]"
+                      name="ProdutoId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NumeroProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[NumeroProduto]"
+                      length="25"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NumeroProduto]"
+                      name="NumeroProduto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NomeProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[NomeProduto]"
+                      length="100"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[NomeProduto]"
+                      name="NomeProduto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Categoria]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Categoria]"
+                      length="50"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Categoria]"
+                      name="Categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Subcategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Subcategoria]"
+                      length="50"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Subcategoria]"
+                      name="Subcategoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Cor]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Cor]"
+                      length="15"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Cor]"
+                      name="Cor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Tamanho]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Tamanho]"
+                      length="15"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[Tamanho]"
+                      name="Tamanho"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[CustoPadrao]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[CustoPadrao]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[CustoPadrao]"
+                      name="CustoPadrao"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[PrecoLista]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[PrecoLista]"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[PrecoLista]"
+                      name="PrecoLista"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[ProdutoId]"
+                      dataType="i4"
+                      name="ProdutoId" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[NumeroProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="NumeroProduto" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[NomeProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="NomeProduto" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Categoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Categoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Subcategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Subcategoria" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Cor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Cor" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[Tamanho]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="Tamanho" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[CustoPadrao]"
+                      dataType="numeric"
+                      name="CustoPadrao"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].ExternalColumns[PrecoLista]"
+                      dataType="numeric"
+                      name="PrecoLista"
+                      precision="12"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ProdutoId]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ProdutoId]"
+                      name="ProdutoId" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[NumeroProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[NumeroProduto]"
+                      name="NumeroProduto" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[NomeProduto]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[NomeProduto]"
+                      name="NomeProduto" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Categoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Categoria]"
+                      name="Categoria" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Subcategoria]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Subcategoria]"
+                      name="Subcategoria" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Cor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Cor]"
+                      name="Cor" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Tamanho]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[Tamanho]"
+                      name="Tamanho" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[CustoPadrao]"
+                      dataType="numeric"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[CustoPadrao]"
+                      name="CustoPadrao"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[PrecoLista]"
+                      dataType="numeric"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[PrecoLista]"
+                      name="PrecoLista"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Carregar DimProduto\Verificar Produto Existente"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Verificar Produto Existente"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dim].[DimProduto]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dim].[DimProduto]) [refTable]
+where [refTable].[ProdutoId] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProdutoKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProdutoId" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="NumeroProduto" dataType="DT_STR" length="25" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="NomeProduto" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Categoria" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Subcategoria" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Cor" dataType="DT_STR" length="15" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="Tamanho" dataType="DT_STR" length="15" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CustoPadrao" dataType="DT_NUMERIC" length="0" precision="12" scale="2" codePage="0"/&gt;&lt;referenceColumn name="PrecoLista" dataType="DT_NUMERIC" length="0" precision="12" scale="2" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Carregar DimProduto\Verificar Produto Existente.Connections[OleDbConnection]"
+                  connectionManagerID="{56F24A2A-0F4F-482B-9A51-51E986811633}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input].Columns[ProdutoId]"
+                      cachedDataType="i4"
+                      cachedName="ProdutoId"
+                      lineageId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output].Columns[ProdutoId]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProdutoId</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Carregar DimProduto.Paths[Lookup Match Output]"
+              endId="Package\Carregar DimProduto\Atualizar Produtos Existentes.Inputs[OLE DB Command Input]"
+              name="Lookup Match Output"
+              startId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Carregar DimProduto.Paths[Lookup No Match Output]"
+              endId="Package\Carregar DimProduto\Inserir Novos Produtos.Inputs[OLE DB Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\Carregar DimProduto\Verificar Produto Existente.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Carregar DimProduto.Paths[OLE DB Source Output]"
+              endId="Package\Carregar DimProduto\Verificar Produto Existente.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Carregar DimProduto\Origem Produtos AW2022.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Carregar DimProduto"
+          TopLeft="570.000009707042,100.176471993173" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carregar DimProduto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="200,41.6"
+          Id="Package\Carregar DimProduto\Origem Produtos AW2022"
+          TopLeft="94.2857158913907,68.8235303769888" />
+        <NodeLayout
+          Size="203.2,41.6"
+          Id="Package\Carregar DimProduto\Verificar Produto Existente"
+          TopLeft="480.714293900802,68.8235303769888" />
+        <EdgeLayout
+          Id="Package\Carregar DimProduto.Paths[OLE DB Source Output]"
+          TopLeft="294.285715891391,89.6235303769888">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="186.428578009411,0"
+              Start="0,0"
+              End="178.928578009411,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="178.928578009411,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="185.6,41.6"
+          Id="Package\Carregar DimProduto\Inserir Novos Produtos"
+          TopLeft="484.285722533052,263.82353311179" />
+        <EdgeLayout
+          Id="Package\Carregar DimProduto.Paths[Lookup No Match Output]"
+          TopLeft="579.700008216927,110.423530376989">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,153.400002734801"
+              Start="0,0"
+              End="0,145.900002734801">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,145.900002734801" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-55.80638671875,67.1453138674007,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="214.4,41.6"
+          Id="Package\Carregar DimProduto\Atualizar Produtos Existentes"
+          TopLeft="886.428586524361,63.4705891254452" />
+        <EdgeLayout
+          Id="Package\Carregar DimProduto.Paths[Lookup Match Output]"
+          TopLeft="683.914293900802,86.947059751217">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="202.514292623559,0"
+              Start="0,0"
+              End="195.014292623559,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="195.014292623559,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="49.3157595930294,5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar DimProduto\Origem Produtos AW2022">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar DimProduto\Verificar Produto Existente">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dim].[DimProduto]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar DimProduto\Inserir Novos Produtos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

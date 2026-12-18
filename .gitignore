@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+*.ispac
+
+# Visual Studio local state
+.vs/
+*.user
+*.suo
+*.rsuser
+*.layout
+*.settings
+
+# Cached report data
+*.rdl.data
+
+# Local backups and packages
+*.bak
+*.zip

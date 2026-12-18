@@ -1,0 +1,44 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="6f666666-6666-4666-8666-666666666600" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Cubo Vendas AW</ID>
+  <Name>Cubo Vendas AW</Name>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="6f666666-6666-4666-8666-666666666640">
+      <ID>Vendas</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="6f666666-6666-4666-8666-666666666680">
+          <ID>Vendas</ID>
+          <Name>Vendas</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666681">
+            <DataSourceViewID>DSV_AdventureWorksBI</DataSourceViewID>
+            <TableID>fact_FatoVendas</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="6f666666-6666-4666-8666-666666666690">
+      <ID>Pedidos</ID>
+      <Partitions>
+        <Partition dwd:design-time-name="6f666666-6666-4666-8666-666666666714">
+          <ID>Pedidos</ID>
+          <Name>Pedidos</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666715">
+            <DataSourceViewID>DSV_AdventureWorksBI</DataSourceViewID>
+            <TableID>fact_FatoVendas</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

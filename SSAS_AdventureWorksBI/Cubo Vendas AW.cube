@@ -1,0 +1,484 @@
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="6f666666-6666-4666-8666-666666666600" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Cubo Vendas AW</ID>
+  <Name>Cubo Vendas AW</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="6f666666-6666-4666-8666-666666666601">
+      <ID>DimData</ID>
+      <Name>DimData</Name>
+      <DimensionID>DimData</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666602">
+          <AttributeID>Data Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666603">
+          <AttributeID>Ano</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666604">
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666605">
+          <AttributeID>Mes</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666606">
+          <AttributeID>Dia</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666607">
+          <AttributeID>Dia da Semana</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666608">
+          <AttributeID>Fim de Semana</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="6f666666-6666-4666-8666-666666666609">
+          <HierarchyID>Calendário</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6f666666-6666-4666-8666-666666666610">
+      <ID>DimCliente</ID>
+      <Name>DimCliente</Name>
+      <DimensionID>DimCliente</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666611">
+          <AttributeID>Cliente Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666612">
+          <AttributeID>Cliente Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666613">
+          <AttributeID>Tipo Cliente</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666614">
+          <AttributeID>Nome Loja</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666615">
+          <AttributeID>Número Conta</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="6f666666-6666-4666-8666-666666666616">
+          <HierarchyID>Cliente por Tipo</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6f666666-6666-4666-8666-666666666617">
+      <ID>DimProduto</ID>
+      <Name>DimProduto</Name>
+      <DimensionID>DimProduto</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666618">
+          <AttributeID>Produto Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666619">
+          <AttributeID>Número Produto</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666620">
+          <AttributeID>Categoria</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666621">
+          <AttributeID>Subcategoria</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666622">
+          <AttributeID>Cor</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666623">
+          <AttributeID>Tamanho</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666624">
+          <AttributeID>Custo Padrão</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666625">
+          <AttributeID>Preço Lista</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="6f666666-6666-4666-8666-666666666626">
+          <HierarchyID>Produtos por Categoria</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6f666666-6666-4666-8666-666666666627">
+      <ID>DimTerritorio</ID>
+      <Name>DimTerritorio</Name>
+      <DimensionID>DimTerritorio</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666628">
+          <AttributeID>Territorio Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666629">
+          <AttributeID>País</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666630">
+          <AttributeID>Grupo Região</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="6f666666-6666-4666-8666-666666666631">
+          <HierarchyID>Região</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6f666666-6666-4666-8666-666666666632">
+      <ID>DimCanalVenda</ID>
+      <Name>DimCanalVenda</Name>
+      <DimensionID>DimCanalVenda</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666633">
+          <AttributeID>Canal Venda Key</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666634">
+          <AttributeID>Canal Id</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666635">
+          <AttributeID>Tipo Venda</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="6f666666-6666-4666-8666-666666666640">
+      <ID>Vendas</ID>
+      <Name>Vendas</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666641">
+          <ID>Quantidade</ID>
+          <Name>Quantidade</Name>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666642">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666643">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>Quantidade</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666644">
+          <ID>Valor Bruto</ID>
+          <Name>Valor Bruto</Name>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666645">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666646">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>ValorBruto</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666647">
+          <ID>Valor Desconto</ID>
+          <Name>Valor Desconto</Name>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666648">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666649">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>ValorDesconto</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666650">
+          <ID>Valor Líquido</ID>
+          <Name>Valor Líquido</Name>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666651">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666652">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>ValorLiquido</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666653">
+          <ID>Custo Total</ID>
+          <Name>Custo Total</Name>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666654">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666655">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>CustoTotal</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666656">
+          <ID>Contagem de Linhas</ID>
+          <Name>Contagem de Linhas</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666657">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666658">
+              <TableID>fact_FatoVendas</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666660">
+          <CubeDimensionID>DimData</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666661">
+              <AttributeID>Data Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666662">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666663">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>DataKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666664">
+          <CubeDimensionID>DimCliente</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666665">
+              <AttributeID>Cliente Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666666">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666667">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>ClienteKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666668">
+          <CubeDimensionID>DimProduto</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666669">
+              <AttributeID>Produto Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666670">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666671">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>ProdutoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666672">
+          <CubeDimensionID>DimTerritorio</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666673">
+              <AttributeID>Territorio Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666674">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666675">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>TerritorioKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666676">
+          <CubeDimensionID>DimCanalVenda</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666677">
+              <AttributeID>Canal Venda Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666678">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666679">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>CanalVendaKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="6f666666-6666-4666-8666-666666666690">
+      <ID>Pedidos</ID>
+      <Name>Pedidos</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="6f666666-6666-4666-8666-666666666691">
+          <ID>Pedidos</ID>
+          <Name>Pedidos</Name>
+          <AggregateFunction>DistinctCount</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666692">
+            <DataType>WChar</DataType>
+            <DataSize>25</DataSize>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666693">
+              <TableID>fact_FatoVendas</TableID>
+              <ColumnID>NumeroPedido</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666694">
+          <CubeDimensionID>DimData</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666695">
+              <AttributeID>Data Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666696">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666697">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>DataKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666698">
+          <CubeDimensionID>DimCliente</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666699">
+              <AttributeID>Cliente Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666700">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666701">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>ClienteKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666702">
+          <CubeDimensionID>DimProduto</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666703">
+              <AttributeID>Produto Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666704">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666705">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>ProdutoKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666706">
+          <CubeDimensionID>DimTerritorio</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666707">
+              <AttributeID>Territorio Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666708">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666709">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>TerritorioKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="6f666666-6666-4666-8666-666666666710">
+          <CubeDimensionID>DimCanalVenda</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="6f666666-6666-4666-8666-666666666711">
+              <AttributeID>Canal Venda Key</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="6f666666-6666-4666-8666-666666666712">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6f666666-6666-4666-8666-666666666713">
+                    <TableID>fact_FatoVendas</TableID>
+                    <ColumnID>CanalVendaKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="6f666666-6666-4666-8666-666666666720">
+    <DataSourceViewID>DSV_AdventureWorksBI</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="6f666666-6666-4666-8666-666666666721">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <Commands>
+        <Command>
+          <Text>/*
+The CALCULATE command controls the aggregation of leaf cells in the cube.
+If the CALCULATE command is deleted or modified, the data within the cube is affected.
+You should edit this command only if you manually specify how the cube is aggregated.
+*/
+CALCULATE;
+CREATE MEMBER CURRENTCUBE.[Measures].[Margem]
+ AS [Measures].[Valor Líquido] - [Measures].[Custo Total], 
+FORMAT_STRING = "#,##0.00", 
+VISIBLE = 1 ,  ASSOCIATED_MEASURE_GROUP = 'Vendas'  ;
+CREATE MEMBER CURRENTCUBE.[Measures].[Margem %]
+ AS IIF([Measures].[Valor Líquido] = 0, NULL, [Measures].[Margem] / [Measures].[Valor Líquido]), 
+FORMAT_STRING = "0.00%", 
+VISIBLE = 1 ,  ASSOCIATED_MEASURE_GROUP = 'Vendas'  ; </Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+</Cube>

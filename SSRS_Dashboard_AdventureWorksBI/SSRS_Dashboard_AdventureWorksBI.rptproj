@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">Win32</Platform>
+    <ProjectGuid>{4C7E8B12-9A34-4D15-8E22-1F9A6D3C5B01}</ProjectGuid>
+    <DataSources>@(DataSource)</DataSources>
+    <DataSets>@(DataSet)</DataSets>
+    <Reports>@(Report)</Reports>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'DebugLocal' ">
+    <Name>DebugLocal</Name>
+    <FullPath>DebugLocal</FullPath>
+    <Platform>Win32</Platform>
+    <OutputPath>bin\DebugLocal</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>True</OverwriteDatasets>
+    <OverwriteDataSources>True</OverwriteDataSources>
+    <TargetServerVersion>SQLServer2016</TargetServerVersion>
+    <TargetServerURL>http://localhost/ReportServer</TargetServerURL>
+    <TargetReportFolder>AdventureWorksBI</TargetReportFolder>
+    <TargetDatasourceFolder>AdventureWorksBI</TargetDatasourceFolder>
+    <TargetDatasetFolder>AdventureWorksBI</TargetDatasetFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <StartItem>Dashboard_Vendas_AW.rdl</StartItem>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <Name>Debug</Name>
+    <FullPath>Debug</FullPath>
+    <Platform>Win32</Platform>
+    <OutputPath>bin\Debug</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>True</OverwriteDatasets>
+    <OverwriteDataSources>True</OverwriteDataSources>
+    <TargetServerVersion>SQLServer2016</TargetServerVersion>
+    <TargetServerURL>http://localhost/ReportServer</TargetServerURL>
+    <TargetReportFolder>AdventureWorksBI</TargetReportFolder>
+    <TargetDatasourceFolder>AdventureWorksBI</TargetDatasourceFolder>
+    <TargetDatasetFolder>AdventureWorksBI</TargetDatasetFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <StartItem>Dashboard_Vendas_AW.rdl</StartItem>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <Name>Release</Name>
+    <FullPath>Release</FullPath>
+    <Platform>Win32</Platform>
+    <OutputPath>bin\Release</OutputPath>
+    <ErrorLevel>2</ErrorLevel>
+    <OverwriteDatasets>True</OverwriteDatasets>
+    <OverwriteDataSources>True</OverwriteDataSources>
+    <TargetServerVersion>SQLServer2016</TargetServerVersion>
+    <TargetServerURL>http://localhost/ReportServer</TargetServerURL>
+    <TargetReportFolder>AdventureWorksBI</TargetReportFolder>
+    <TargetDatasourceFolder>AdventureWorksBI</TargetDatasourceFolder>
+    <TargetDatasetFolder>AdventureWorksBI</TargetDatasetFolder>
+    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>
+    <StartItem>Dashboard_Vendas_AW.rdl</StartItem>
+  </PropertyGroup>
+  <ItemGroup>
+    <DataSource Include="DS_DW_AdventureWorksBI.rds">
+      <Name>DS_DW_AdventureWorksBI.rds</Name>
+    </DataSource>
+  </ItemGroup>
+  <ItemGroup>
+    <Report Include="Dashboard_Vendas_AW.rdl">
+      <Name>Dashboard_Vendas_AW.rdl</Name>
+    </Report>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuilder.targets" />
+</Project>

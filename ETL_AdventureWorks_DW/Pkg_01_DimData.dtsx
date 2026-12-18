@@ -1,0 +1,58 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/17/2026 11:23:54 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="localhost"
+  DTS:CreatorName="moraescodecase"
+  DTS:DTSID="{A62FB8A8-555D-407B-96E0-7A7CC3E9BD97}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.123"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{F0BEB1D3-5402-435F-97D5-AF393D090052}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carregar DimData"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A428323F-2C19-45B1-BDBF-C155289D29FA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar DimData"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{56F24A2A-0F4F-482B-9A51-51E986811633}"
+          SQLTask:SqlStatementSource="-- Evita mensagens de contagem de linhas durante a execução.&#xA;SET NOCOUNT ON;&#xA;&#xA;-- Define uma lista temporária de datas chamada Calendario.&#xA;;WITH Calendario AS (&#xA;    -- CAST converte o texto da primeira data para o tipo DATE; Dt é seu nome.&#xA;    SELECT CAST('2011-01-01' AS DATE) AS Dt&#xA;&#xA;    -- UNION ALL junta a primeira data às próximas datas geradas.&#xA;    UNION ALL&#xA;&#xA;    -- DATEADD acrescenta um dia à data anterior.&#xA;    SELECT DATEADD(DAY, 1, Dt)&#xA;    -- Lê a data gerada na etapa anterior.&#xA;    FROM Calendario&#xA;    -- Interrompe a geração ao alcançar 31 de dezembro de 2014.&#xA;    WHERE Dt &lt; CAST('2014-12-31' AS DATE)&#xA;),&#xA;-- Cria uma segunda lista temporária para calcular o dia da semana.&#xA;Base AS (&#xA;    -- Mantém a data completa.&#xA;    SELECT Dt,&#xA;           -- Calcula segunda = 1 até domingo = 7, independentemente de @@DATEFIRST.&#xA;           ((DATEPART(WEEKDAY, Dt) + @@DATEFIRST - 2) % 7) + 1 AS DiaSem&#xA;    -- Usa as datas geradas na lista Calendario.&#xA;    FROM Calendario&#xA;)&#xA;-- Indica a tabela que receberá os registros.&#xA;INSERT INTO dim.DimData (&#xA;    DataKey,         -- Chave inteira da data, no formato aaaammdd.&#xA;    DataCompleta,    -- Data no tipo DATE.&#xA;    Ano,             -- Ano da data.&#xA;    Trimestre,       -- Trimestre de 1 a 4.&#xA;    Mes,             -- Mês de 1 a 12.&#xA;    NomeMes,         -- Nome do mês.&#xA;    Dia,             -- Dia do mês.&#xA;    DiaSemana,       -- Dia da semana de 1 a 7.&#xA;    NomeDiaSemana,   -- Nome do dia da semana.&#xA;    FimDeSemana,     -- Indicador: 1 para sábado ou domingo.&#xA;    Feriado          -- Indicador de feriado.&#xA;)&#xA;-- Os valores abaixo seguem a mesma ordem das colunas acima.&#xA;SELECT&#xA;    -- O formato 112 produz aaaammdd; a conversão externa transforma em inteiro.&#xA;    CONVERT(INT, CONVERT(CHAR(8), b.Dt, 112)),&#xA;    -- Retorna a data completa.&#xA;    b.Dt,&#xA;    -- YEAR extrai o ano.&#xA;    YEAR(b.Dt),&#xA;    -- DATEPART com QUARTER extrai o trimestre.&#xA;    DATEPART(QUARTER, b.Dt),&#xA;    -- MONTH extrai o número do mês.&#xA;    MONTH(b.Dt),&#xA;    -- CHOOSE seleciona o nome correspondente ao número do mês.&#xA;    CHOOSE(&#xA;        MONTH(b.Dt),&#xA;        'Janeiro', 'Fevereiro', 'Marco', 'Abril',&#xA;        'Maio', 'Junho', 'Julho', 'Agosto',&#xA;        'Setembro', 'Outubro', 'Novembro', 'Dezembro'&#xA;    ),&#xA;    -- DAY extrai o dia do mês.&#xA;    DAY(b.Dt),&#xA;    -- Usa o número do dia da semana calculado na lista Base.&#xA;    b.DiaSem,&#xA;    -- Seleciona o nome correspondente ao dia da semana.&#xA;    CHOOSE(&#xA;        b.DiaSem,&#xA;        'Segunda', 'Terca', 'Quarta', 'Quinta',&#xA;        'Sexta', 'Sabado', 'Domingo'&#xA;    ),&#xA;    -- Marca sábado e domingo com 1; os demais dias recebem 0.&#xA;    CASE WHEN b.DiaSem &gt;= 6 THEN 1 ELSE 0 END,&#xA;    -- Mantém o valor 0 porque não há calendário de feriados na origem.&#xA;    0&#xA;-- b é um nome curto usado para identificar a lista Base.&#xA;FROM Base AS b&#xA;-- Insere somente datas cuja chave ainda não existe no destino.&#xA;WHERE NOT EXISTS (&#xA;    -- Verifica a existência de uma linha com a mesma chave de data.&#xA;    SELECT 1&#xA;    -- d é um nome curto para a tabela de destino.&#xA;    FROM dim.DimData AS d&#xA;        -- Compara a chave existente com a chave da data que será inserida.&#xA;    WHERE d.DataKey = CONVERT(INT, CONVERT(CHAR(8), b.Dt, 112))&#xA;)&#xA;-- Permite gerar todos os dias do período, ultrapassando 100 repetições.&#xA;OPTION (MAXRECURSION 0);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\Carregar DimData"
+          TopLeft="593.57143867989,80.2941187731536" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

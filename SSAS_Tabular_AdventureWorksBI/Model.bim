@@ -1,0 +1,622 @@
+﻿{
+  "name": "SSAS_Tabular_AdventureWorksBI",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "pt-BR",
+    "dataSources": [
+      {
+        "name": "DW_AdventureWorksBI",
+        "connectionString": "Data Source=localhost;Initial Catalog=DW_AdventureWorksBI;Integrated Security=True",
+        "impersonationMode": "impersonateServiceAccount",
+        "provider": "System.Data.SqlClient"
+      }
+    ],
+    "tables": [
+      {
+        "name": "DimData",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "DataKey",
+            "dataType": "int64",
+            "isKey": true,
+            "sourceColumn": "DataKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DataCompleta",
+            "dataType": "dateTime",
+            "sourceColumn": "DataCompleta",
+            "formatString": "dd/MM/yyyy",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ano",
+            "dataType": "int64",
+            "sourceColumn": "Ano",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NomeMes",
+            "dataType": "string",
+            "sourceColumn": "NomeMes",
+            "sortByColumn": "Mes"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DiaSemana",
+            "dataType": "int64",
+            "sourceColumn": "DiaSemana",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NomeDiaSemana",
+            "dataType": "string",
+            "sourceColumn": "NomeDiaSemana",
+            "sortByColumn": "DiaSemana"
+          },
+          {
+            "name": "FimDeSemana",
+            "dataType": "boolean",
+            "sourceColumn": "FimDeSemana"
+          },
+          {
+            "name": "Feriado",
+            "dataType": "boolean",
+            "sourceColumn": "Feriado"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimData",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT DataKey, DataCompleta, Ano, Trimestre, Mes, NomeMes, Dia, DiaSemana, NomeDiaSemana, FimDeSemana, Feriado FROM dim.DimData"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendário",
+            "levels": [
+              {
+                "name": "Ano",
+                "ordinal": 0,
+                "column": "Ano"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre"
+              },
+              {
+                "name": "Mês",
+                "ordinal": 2,
+                "column": "NomeMes"
+              },
+              {
+                "name": "Data",
+                "ordinal": 3,
+                "column": "DataCompleta"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCliente",
+        "columns": [
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "isKey": true,
+            "sourceColumn": "ClienteKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ClienteId",
+            "dataType": "int64",
+            "sourceColumn": "ClienteId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NomeCliente",
+            "dataType": "string",
+            "sourceColumn": "NomeCliente"
+          },
+          {
+            "name": "TipoCliente",
+            "dataType": "string",
+            "sourceColumn": "TipoCliente"
+          },
+          {
+            "name": "NomeLoja",
+            "dataType": "string",
+            "sourceColumn": "NomeLoja"
+          },
+          {
+            "name": "NumeroConta",
+            "dataType": "string",
+            "sourceColumn": "NumeroConta"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCliente",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT ClienteKey, ClienteId, NomeCliente, TipoCliente, NomeLoja, NumeroConta FROM dim.DimCliente"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Cliente por Tipo",
+            "levels": [
+              {
+                "name": "Tipo Cliente",
+                "ordinal": 0,
+                "column": "TipoCliente"
+              },
+              {
+                "name": "Cliente",
+                "ordinal": 1,
+                "column": "NomeCliente"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimProduto",
+        "columns": [
+          {
+            "name": "ProdutoKey",
+            "dataType": "int64",
+            "isKey": true,
+            "sourceColumn": "ProdutoKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProdutoId",
+            "dataType": "int64",
+            "sourceColumn": "ProdutoId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NumeroProduto",
+            "dataType": "string",
+            "sourceColumn": "NumeroProduto"
+          },
+          {
+            "name": "NomeProduto",
+            "dataType": "string",
+            "sourceColumn": "NomeProduto"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria"
+          },
+          {
+            "name": "Subcategoria",
+            "dataType": "string",
+            "sourceColumn": "Subcategoria"
+          },
+          {
+            "name": "Cor",
+            "dataType": "string",
+            "sourceColumn": "Cor"
+          },
+          {
+            "name": "Tamanho",
+            "dataType": "string",
+            "sourceColumn": "Tamanho"
+          },
+          {
+            "name": "CustoPadrao",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "CustoPadrao",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PrecoLista",
+            "dataType": "decimal",
+            "sourceColumn": "PrecoLista",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduto",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT ProdutoKey, ProdutoId, NumeroProduto, NomeProduto, Categoria, Subcategoria, Cor, Tamanho, CustoPadrao, PrecoLista FROM dim.DimProduto"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Produtos por Categoria",
+            "levels": [
+              {
+                "name": "Categoria",
+                "ordinal": 0,
+                "column": "Categoria"
+              },
+              {
+                "name": "Subcategoria",
+                "ordinal": 1,
+                "column": "Subcategoria"
+              },
+              {
+                "name": "Produto",
+                "ordinal": 2,
+                "column": "NomeProduto"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimTerritorio",
+        "columns": [
+          {
+            "name": "TerritorioKey",
+            "dataType": "int64",
+            "isKey": true,
+            "sourceColumn": "TerritorioKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TerritorioId",
+            "dataType": "int64",
+            "sourceColumn": "TerritorioId",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NomeTerritorio",
+            "dataType": "string",
+            "sourceColumn": "NomeTerritorio"
+          },
+          {
+            "name": "CodigoPais",
+            "dataType": "string",
+            "sourceColumn": "CodigoPais"
+          },
+          {
+            "name": "GrupoRegiao",
+            "dataType": "string",
+            "sourceColumn": "GrupoRegiao"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimTerritorio",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT TerritorioKey, TerritorioId, NomeTerritorio, CodigoPais, GrupoRegiao FROM dim.DimTerritorio"
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Região",
+            "levels": [
+              {
+                "name": "Grupo Região",
+                "ordinal": 0,
+                "column": "GrupoRegiao"
+              },
+              {
+                "name": "País",
+                "ordinal": 1,
+                "column": "CodigoPais"
+              },
+              {
+                "name": "Território",
+                "ordinal": 2,
+                "column": "NomeTerritorio"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCanalVenda",
+        "columns": [
+          {
+            "name": "CanalVendaKey",
+            "dataType": "int64",
+            "isKey": true,
+            "sourceColumn": "CanalVendaKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CanalId",
+            "dataType": "string",
+            "sourceColumn": "CanalId"
+          },
+          {
+            "name": "NomeCanal",
+            "dataType": "string",
+            "sourceColumn": "NomeCanal"
+          },
+          {
+            "name": "TipoVenda",
+            "dataType": "string",
+            "sourceColumn": "TipoVenda"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCanalVenda",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT CanalVendaKey, CanalId, NomeCanal, TipoVenda FROM dim.DimCanalVenda"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FatoVendas",
+        "columns": [
+          {
+            "name": "VendaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "VendaKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DataKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "DataKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ClienteKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProdutoKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "ProdutoKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TerritorioKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "TerritorioKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CanalVendaKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "CanalVendaKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NumeroPedido",
+            "dataType": "string",
+            "sourceColumn": "NumeroPedido"
+          },
+          {
+            "name": "LinhaPedido",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "LinhaPedido",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantidade",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "Quantidade",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PrecoUnitario",
+            "dataType": "decimal",
+            "sourceColumn": "PrecoUnitario",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ValorBruto",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "ValorBruto",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ValorDesconto",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "ValorDesconto",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ValorLiquido",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "ValorLiquido",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustoTotal",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "CustoTotal",
+            "formatString": "#,##0.00",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DataCarga",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "DataCarga",
+            "formatString": "dd/MM/yyyy HH:mm:ss",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FatoVendas",
+            "source": {
+              "type": "query",
+              "dataSource": "DW_AdventureWorksBI",
+              "query": "SELECT VendaKey, DataKey, ClienteKey, ProdutoKey, TerritorioKey, CanalVendaKey, NumeroPedido, LinhaPedido, Quantidade, PrecoUnitario, ValorBruto, ValorDesconto, ValorLiquido, CustoTotal, DataCarga FROM fact.FatoVendas"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Quantidade",
+            "description": "Soma total de unidades vendidas",
+            "expression": "SUM(FatoVendas[Quantidade])",
+            "formatString": "#,##0",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Valor Bruto",
+            "description": "Soma do valor bruto das vendas",
+            "expression": "SUM(FatoVendas[ValorBruto])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Valor Desconto",
+            "description": "Soma dos descontos concedidos",
+            "expression": "SUM(FatoVendas[ValorDesconto])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Valor Líquido",
+            "description": "Receita liquida (Valor Bruto menos Desconto)",
+            "expression": "SUM(FatoVendas[ValorLiquido])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Custo Total",
+            "description": "Custo padrao total dos itens vendidos",
+            "expression": "SUM(FatoVendas[CustoTotal])",
+            "formatString": "#,##0.00",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Contagem de Linhas",
+            "description": "Quantidade de itens de pedido na tabela fato",
+            "expression": "COUNTROWS(FatoVendas)",
+            "formatString": "#,##0",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Margem",
+            "description": "Margem bruta (Valor Liquido menos Custo Total)",
+            "expression": "[Valor Líquido] - [Custo Total]",
+            "formatString": "#,##0.00",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Margem %",
+            "description": "Percentual de margem bruta sobre o Valor Liquido",
+            "expression": "DIVIDE([Margem], [Valor Líquido], BLANK())",
+            "formatString": "0.00%",
+            "displayFolder": "Vendas"
+          },
+          {
+            "name": "Pedidos",
+            "description": "Contagem distinta de pedidos de venda",
+            "expression": "DISTINCTCOUNT(FatoVendas[NumeroPedido])",
+            "formatString": "#,##0",
+            "displayFolder": "Pedidos"
+          },
+          {
+            "name": "Ticket Médio",
+            "description": "Valor Liquido medio por pedido",
+            "expression": "DIVIDE([Valor Líquido], [Pedidos], BLANK())",
+            "formatString": "#,##0.00",
+            "displayFolder": "Pedidos"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "FatoVendas_DimData",
+        "toTable": "DimData",
+        "toColumn": "DataKey",
+        "fromTable": "FatoVendas",
+        "fromColumn": "DataKey"
+      },
+      {
+        "name": "FatoVendas_DimCliente",
+        "toTable": "DimCliente",
+        "toColumn": "ClienteKey",
+        "fromTable": "FatoVendas",
+        "fromColumn": "ClienteKey"
+      },
+      {
+        "name": "FatoVendas_DimProduto",
+        "toTable": "DimProduto",
+        "toColumn": "ProdutoKey",
+        "fromTable": "FatoVendas",
+        "fromColumn": "ProdutoKey"
+      },
+      {
+        "name": "FatoVendas_DimTerritorio",
+        "toTable": "DimTerritorio",
+        "toColumn": "TerritorioKey",
+        "fromTable": "FatoVendas",
+        "fromColumn": "TerritorioKey"
+      },
+      {
+        "name": "FatoVendas_DimCanalVenda",
+        "toTable": "DimCanalVenda",
+        "toColumn": "CanalVendaKey",
+        "fromTable": "FatoVendas",
+        "fromColumn": "CanalVendaKey"
+      }
+    ]
+  }
+}

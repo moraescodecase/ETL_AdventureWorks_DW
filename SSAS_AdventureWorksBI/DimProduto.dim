@@ -1,0 +1,248 @@
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="3c333333-3333-4333-8333-333333333300" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimProduto</ID>
+  <Name>DimProduto</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333301">
+    <DataSourceViewID>DSV_AdventureWorksBI</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="3c333333-3333-4333-8333-333333333302">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333303">
+      <ID>Produto Key</ID>
+      <Name>Produto</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333304">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333305">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>ProdutoKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333306">
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333307">
+          <TableID>dim_DimProduto</TableID>
+          <ColumnID>NomeProduto</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333308">
+          <AttributeID>Subcategoria</AttributeID>
+          <Name>Subcategoria</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333309">
+          <AttributeID>Número Produto</AttributeID>
+          <Name>Número Produto</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333310">
+          <AttributeID>Cor</AttributeID>
+          <Name>Cor</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333311">
+          <AttributeID>Tamanho</AttributeID>
+          <Name>Tamanho</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333312">
+          <AttributeID>Custo Padrão</AttributeID>
+          <Name>Custo Padrão</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333313">
+          <AttributeID>Preço Lista</AttributeID>
+          <Name>Preço Lista</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Name</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333314">
+      <ID>Número Produto</ID>
+      <Name>Número Produto</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333315">
+          <DataType>WChar</DataType>
+          <DataSize>25</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333316">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>NumeroProduto</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333317">
+      <ID>Categoria</ID>
+      <Name>Categoria</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333318">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333319">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>Categoria</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333320">
+      <ID>Subcategoria</ID>
+      <Name>Subcategoria</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333321">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333322">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>Categoria</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333323">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333324">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>Subcategoria</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333325">
+        <DataType>WChar</DataType>
+        <DataSize>50</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333326">
+          <TableID>dim_DimProduto</TableID>
+          <ColumnID>Subcategoria</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="3c333333-3333-4333-8333-333333333327">
+          <AttributeID>Categoria</AttributeID>
+          <Name>Categoria</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Name</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333328">
+      <ID>Cor</ID>
+      <Name>Cor</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333329">
+          <DataType>WChar</DataType>
+          <DataSize>15</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333330">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>Cor</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333331">
+      <ID>Tamanho</ID>
+      <Name>Tamanho</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333332">
+          <DataType>WChar</DataType>
+          <DataSize>15</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333333">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>Tamanho</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333334">
+      <ID>Custo Padrão</ID>
+      <Name>Custo Padrão</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333335">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333336">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>CustoPadrao</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="3c333333-3333-4333-8333-333333333337">
+      <ID>Preço Lista</ID>
+      <Name>Preço Lista</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="3c333333-3333-4333-8333-333333333338">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="3c333333-3333-4333-8333-333333333339">
+            <TableID>dim_DimProduto</TableID>
+            <ColumnID>PrecoLista</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="3c333333-3333-4333-8333-333333333340">
+      <ID>Produtos por Categoria</ID>
+      <Name>Produtos por Categoria</Name>
+      <Levels>
+        <Level dwd:design-time-name="3c333333-3333-4333-8333-333333333341">
+          <ID>Categoria</ID>
+          <Name>Categoria</Name>
+          <SourceAttributeID>Categoria</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="3c333333-3333-4333-8333-333333333342">
+          <ID>Subcategoria</ID>
+          <Name>Subcategoria</Name>
+          <SourceAttributeID>Subcategoria</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="3c333333-3333-4333-8333-333333333343">
+          <ID>Produto</ID>
+          <Name>Produto</Name>
+          <SourceAttributeID>Produto Key</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>
