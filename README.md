@@ -83,7 +83,11 @@ As dimensões de cliente, produto e território inserem registros novos e sobres
 | Custo total | 100.474.557,87 |
 | Margem | 9.371.822,00 (8,53%) |
 
-Os valores vêm da base AdventureWorks, registrada em dólares. O rótulo "R$" nos gráficos do dashboard não representa conversão de moeda.
+Os valores vêm da base AdventureWorks e estão em dólares (US$). No dashboard, margens negativas aparecem em vermelho.
+
+### Validação da carga
+
+As consultas no fim de `Scripts_SQL/AdventureWorks_ETL_Carga.sql` comparam a contagem de linhas e a receita líquida entre a origem e o Data Warehouse, e contam fatos com chave desconhecida.
 
 ```mermaid
 pie showData title Receita líquida por categoria (milhões)

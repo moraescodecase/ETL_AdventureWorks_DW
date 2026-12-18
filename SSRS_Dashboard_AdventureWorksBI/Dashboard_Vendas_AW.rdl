@@ -299,7 +299,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
               </Textbox>
               <Textbox Name="ValMargem">
                 <CanGrow>true</CanGrow>
-                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#0D9488</Color><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>=IIF(Sum(Fields!Margem.Value, "dsKPIs") &lt; 0, "#DC2626", "#0D9488")</Color><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                 <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
                 <Style><Border><Style>None</Style></Border></Style>
               </Textbox>
@@ -323,7 +323,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
               </Textbox>
               <Textbox Name="ValMargemPct">
                 <CanGrow>true</CanGrow>
-                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!MargemPct.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#2B6CB0</Color><Format>0.00%</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!MargemPct.Value, "dsKPIs")</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>=IIF(First(Fields!MargemPct.Value, "dsKPIs") &lt; 0, "#DC2626", "#2B6CB0")</Color><Format>0.00%</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                 <Top>0.36in</Top><Left>0.05in</Left><Height>0.34in</Height><Width>1.98in</Width>
                 <Style><Border><Style>None</Style></Border></Style>
               </Textbox>
@@ -403,7 +403,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                     <ChartDataPoint>
                       <ChartDataPointValues><Y>=Sum(Fields!MargemM.Value)</Y></ChartDataPointValues>
                       <ChartDataLabel><Style /><UseValueAsLabel>false</UseValueAsLabel><Visible>false</Visible></ChartDataLabel>
-                      <Style><Color>#0D9488</Color></Style>
+                      <Style><Color>=IIF(Sum(Fields!MargemM.Value) &lt; 0, "#DC2626", "#0D9488")</Color></Style>
                     </ChartDataPoint>
                   </ChartDataPoints>
                   <Style><Color>#0D9488</Color></Style>
@@ -428,7 +428,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                 <ChartValueAxes>
                   <ChartAxis Name="Primary">
                     <Style><FontSize>8pt</FontSize><Format>#,##0.0" M"</Format><Color>#475569</Color></Style>
-                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartAxisTitle><Caption>Milhões (US$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
                     <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
                     <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
                   </ChartAxis>
@@ -513,7 +513,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                 <ChartValueAxes>
                   <ChartAxis Name="Primary">
                     <Style><FontSize>8pt</FontSize><Format>#,##0" M"</Format><Color>#475569</Color></Style>
-                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartAxisTitle><Caption>Milhões (US$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
                     <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
                     <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
                   </ChartAxis>
@@ -598,7 +598,7 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                 <ChartValueAxes>
                   <ChartAxis Name="Primary">
                     <Style><FontSize>8pt</FontSize><Format>#,##0" M"</Format><Color>#475569</Color></Style>
-                    <ChartAxisTitle><Caption>Milhões (R$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
+                    <ChartAxisTitle><Caption>Milhões (US$)</Caption><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></ChartAxisTitle>
                     <ChartMajorGridLines><Style><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></ChartMajorGridLines>
                     <ChartMinorGridLines><Enabled>False</Enabled></ChartMinorGridLines>
                   </ChartAxis>
@@ -674,8 +674,8 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                         <TablixCell><CellContents><Textbox Name="ValPedRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Pedidos.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                         <TablixCell><CellContents><Textbox Name="ValLiqRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ValorLiquido.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                         <TablixCell><CellContents><Textbox Name="ValCustoRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CustoTotal.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
-                        <TablixCell><CellContents><Textbox Name="ValMargRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Margem.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format><Color>#0F766E</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
-                        <TablixCell><CellContents><Textbox Name="ValMargPctRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Fields!ValorLiquido.Value = 0, 0, Fields!Margem.Value / Fields!ValorLiquido.Value)</Value><Style><FontSize>8.5pt</FontSize><Format>0.00%</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValMargRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Margem.Value</Value><Style><FontSize>8.5pt</FontSize><Format>#,##0.00</Format><Color>=IIF(Fields!Margem.Value &lt; 0, "#DC2626", "#0F766E")</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="ValMargPctRow"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Fields!ValorLiquido.Value = 0, 0, Fields!Margem.Value / Fields!ValorLiquido.Value)</Value><Style><FontSize>8.5pt</FontSize><Format>0.00%</Format><Color>=IIF(Fields!Margem.Value &lt; 0, "#DC2626", "#1E293B")</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>=IIF(RowNumber(Nothing) Mod 2 = 0, "#F8FAFC", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#E2E8F0</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                       </TablixCells>
                     </TablixRow>
                     <TablixRow>
@@ -686,8 +686,8 @@ ORDER BY d.Ano, c.NomeCanal;</CommandText>
                         <TablixCell><CellContents><Textbox Name="TotPed"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Pedidos.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                         <TablixCell><CellContents><Textbox Name="TotLiq"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!ValorLiquido.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#1B365D</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                         <TablixCell><CellContents><Textbox Name="TotCusto"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!CustoTotal.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
-                        <TablixCell><CellContents><Textbox Name="TotMarg"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>#0D9488</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
-                        <TablixCell><CellContents><Textbox Name="TotMargPct"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ValorLiquido.Value) = 0, 0, Sum(Fields!Margem.Value) / Sum(Fields!ValorLiquido.Value))</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>0.00%</Format><Color>#1E293B</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotMarg"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!Margem.Value)</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>#,##0.00</Format><Color>=IIF(Sum(Fields!Margem.Value) &lt; 0, "#DC2626", "#0D9488")</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                        <TablixCell><CellContents><Textbox Name="TotMargPct"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(Sum(Fields!ValorLiquido.Value) = 0, 0, Sum(Fields!Margem.Value) / Sum(Fields!ValorLiquido.Value))</Value><Style><FontSize>8.5pt</FontSize><FontWeight>Bold</FontWeight><Format>0.00%</Format><Color>=IIF(Sum(Fields!Margem.Value) &lt; 0, "#DC2626", "#1E293B")</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#E2E8F0</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingRight>4pt</PaddingRight><Border><Color>#CBD5E1</Color><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
                       </TablixCells>
                     </TablixRow>
                   </TablixRows>
