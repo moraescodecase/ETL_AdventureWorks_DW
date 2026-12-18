@@ -83,7 +83,7 @@ As dimensões de cliente, produto e território inserem registros novos e sobres
 | Custo total | 100.474.557,87 |
 | Margem | 9.371.822,00 (8,53%) |
 
-Os valores vêm da base AdventureWorks e estão em dólares (US$). No dashboard, margens negativas aparecem em vermelho.
+Os valores vêm da base AdventureWorks e estão em dólares (US$). No dashboard, margens negativas aparecem em vermelho. A imagem do dashboard acima é de uma versão anterior do relatório: ela ainda mostra o rótulo "R$" e margens negativas em verde.
 
 ### Validação da carga
 
