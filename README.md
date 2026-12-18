@@ -89,13 +89,11 @@ Os valores vêm da base AdventureWorks e estão em dólares (US$). No dashboard,
 
 As consultas no fim de `Scripts_SQL/AdventureWorks_ETL_Carga.sql` comparam a contagem de linhas e a receita líquida entre a origem e o Data Warehouse, e contam fatos com chave desconhecida.
 
-```mermaid
-pie showData title Receita líquida por categoria (milhões)
-    "Bikes" : 94.65
-    "Components" : 11.80
-    "Clothing" : 2.12
-    "Accessories" : 1.27
-```
+![Receita líquida por categoria](docs/receita_categoria.png)
+
+![Margem por ano e canal](docs/margem_canal.png)
+
+Os dois gráficos usam os valores do dashboard e são gerados por `docs/gerar_graficos.py`.
 
 Alguns pontos que o dashboard mostra:
 
