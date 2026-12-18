@@ -103,7 +103,7 @@ Alguns pontos que o dashboard mostra:
 
 ## Limitações
 
-- O custo usa o **custo padrão atual** do produto (`Production.Product.StandardCost`) para todos os anos. Usar o histórico (`Production.ProductCostHistory`) mudaria as margens.
+- O custo usa o custo padrão vigente na data do pedido (`Production.ProductCostHistory`). Itens sem histórico no período usam o custo atual do produto.
 - O calendário é fixo, de 2011 a 2014.
 - A coluna de feriados existe, mas não é preenchida.
 

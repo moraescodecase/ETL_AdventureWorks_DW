@@ -76,10 +76,14 @@ SELECT CAST(YEAR(h.OrderDate) * 10000 + MONTH(h.OrderDate) * 100 + DAY(h.OrderDa
        x.Bruto                             AS ValorBruto,
        x.Desconto                          AS ValorDesconto,
        CAST(x.Bruto - x.Desconto AS DECIMAL(14,2)) AS ValorLiquido,
-       CAST(ROUND(d.OrderQty * p.StandardCost, 2) AS DECIMAL(14,2)) AS CustoTotal
+       CAST(ROUND(d.OrderQty * COALESCE(ch.StandardCost, p.StandardCost), 2) AS DECIMAL(14,2)) AS CustoTotal
 FROM Sales.SalesOrderHeader AS h
 JOIN Sales.SalesOrderDetail AS d ON d.SalesOrderID = h.SalesOrderID
 JOIN Production.Product     AS p ON p.ProductID    = d.ProductID
+LEFT JOIN Production.ProductCostHistory AS ch
+    ON ch.ProductID = d.ProductID
+   AND h.OrderDate >= ch.StartDate
+   AND (ch.EndDate IS NULL OR h.OrderDate <= ch.EndDate)
 CROSS APPLY (SELECT CAST(d.OrderQty * d.UnitPrice AS DECIMAL(14,2)) AS Bruto,
                     CAST(ROUND(d.OrderQty * d.UnitPrice * d.UnitPriceDiscount, 2) AS DECIMAL(14,2)) AS Desconto) AS x;
 GO

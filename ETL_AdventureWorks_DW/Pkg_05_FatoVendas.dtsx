@@ -973,13 +973,17 @@ where [refTable].[TerritorioId] = ?</property>
     x.Desconto AS ValorDesconto,                               -- Usa o desconto calculado no bloco x.
     CAST(x.Bruto - x.Desconto AS DECIMAL(14, 2))
         AS ValorLiquido,                                      -- Subtrai o desconto do bruto e define o tipo do resultado.
-    CAST(ROUND(d.OrderQty * p.StandardCost, 2)
+    CAST(ROUND(d.OrderQty * COALESCE(ch.StandardCost, p.StandardCost), 2)
         AS DECIMAL(14, 2)) AS CustoTotal                       -- Multiplica quantidade pelo custo e arredonda para 2 casas.
 FROM Sales.SalesOrderHeader AS h                               -- Usa h como nome curto para a tabela de pedidos.
 INNER JOIN Sales.SalesOrderDetail AS d                         -- Junta os itens, identificados pelo nome curto d.
     ON d.SalesOrderID = h.SalesOrderID                          -- Relaciona cada item ao seu pedido.
 INNER JOIN Production.Product AS p                            -- Junta os produtos, identificados pelo nome curto p.
     ON p.ProductID = d.ProductID                               -- Relaciona cada item ao cadastro do produto.
+LEFT JOIN Production.ProductCostHistory AS ch
+    ON ch.ProductID = d.ProductID
+   AND h.OrderDate &gt;= ch.StartDate
+   AND (ch.EndDate IS NULL OR h.OrderDate &lt;= ch.EndDate)
 CROSS APPLY (                                                 -- Organiza os dois cálculos reutilizados pelo SELECT.
     SELECT                                                    -- Define os valores calculados para cada linha.
         CAST(d.OrderQty * d.UnitPrice AS DECIMAL(14, 2))
